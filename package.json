@@ -1,0 +1,16 @@
+{
+  "name": "sandrun",
+  "version": "0.1.0",
+  "description": "Run Claude Code in ephemeral Docker sandboxes. One command, full isolation.",
+  "type": "module",
+  "license": "MIT",
+  "bin": { "sandrun": "dist/cli.cjs" },
+  "scripts": {
+    "build": "esbuild src/cli.ts --bundle --platform=node --format=cjs --outfile=dist/cli.cjs --banner:js='#!/usr/bin/env node'",
+    "dev": "npm run build -- --watch"
+  },
+  "keywords": ["claude-code", "sandbox", "docker", "isolation", "security"],
+  "engines": { "node": ">=18" },
+  "dependencies": { "dockerode": "^4.0.0", "tar-stream": "^3.1.0" },
+  "devDependencies": { "@types/dockerode": "^3.3.0", "@types/node": "^22.0.0", "esbuild": "^0.25.0", "typescript": "^5.7.0" }
+}
